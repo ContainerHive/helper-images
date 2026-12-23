@@ -40,8 +40,7 @@ jobs:
             -e GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" \
             -e CONTAINER_HIVE_CACHE_DIR="$GITHUB_WORKSPACE/.ch-cache" \
             -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -w "$GITHUB_WORKSPACE" "$ch_image" \
-            ch template ci --provider github --output "$BUILD_WORKFLOW" \
-              --image-name "${ch_image%:*}" --version "${ch_image##*:}"
+            ch template ci --provider github --output "$BUILD_WORKFLOW"
       - name: Open pull request
         uses: peter-evans/create-pull-request@v7.0.8
         with:
